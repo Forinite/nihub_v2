@@ -30,16 +30,16 @@ const Navbar = () => {
   return (
     <div  className="fixed top-0 left-0 w-screen h-20 z-50  navbar-shadow ">
         <div className="flex items-center justify-between p-4 md:px-8 px-6 bg-white text-[#2B1043A6] w-full h-full ">
-            <Link href={'/'}>
+            <Link href={'/'} className="transition-opacity duration-200 hover:opacity-80">
                 <Image src="/assets/images/nihub-logo-dark.png" alt="Logo" width={200} height={40} />
             </Link>
             { !mobileMenuOpen &&
-                <div onClick={toggleMenu} className='w-6 h-6  md:hidden '>
+                <div onClick={toggleMenu} className='w-6 h-6  md:hidden cursor-pointer transition-transform duration-200 active:scale-90'>
                     <Image src={MenuIcon} alt='Menu icon' width={22} height={22} />
                 </div>
             }
             { mobileMenuOpen &&
-                <div onClick={toggleMenu}  className='w-6 h-6  md:hidden '>
+                <div onClick={toggleMenu}  className='w-6 h-6  md:hidden cursor-pointer transition-transform duration-200 active:scale-90'>
                     <Image src={MenuXIcon} alt='Menu icon' width={22} height={22} />
                 </div>
             }
@@ -50,7 +50,7 @@ const Navbar = () => {
                 <ul className="w-full flex  flex-wrap items-center justify-center gap-4">
                     {navLinks.map((link) => (
                         <li key={link.href} className=" ">
-                            <Link href={link.href} className="transition-colors hover:text-[#2B1043]  text-[#2B1043A6]">
+                            <Link href={link.href} className="relative inline-block transition-colors duration-200 hover:text-[#2B1043] text-[#2B1043A6] after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#2B1043] after:transition-transform after:duration-300 motion-safe:hover:after:scale-x-100">
                                 <Bai_600 className='text-[13px]  capitalize' text={link.label}/>
                             </Link>
                         </li>
@@ -74,7 +74,7 @@ const Navbar = () => {
                     <ul className='flex flex-col gap-4 '>
                         {navLinks.map((link) => (
                             <li key={link.href} className="block  bg-white">
-                                <Link onClick={closeMenu} href={link.href} className="transition-colors hover:text-[#2B1043]  text-[#2B1043A6]">
+                                <Link onClick={closeMenu} href={link.href} className="relative inline-block transition-colors duration-200 hover:text-[#2B1043] text-[#2B1043A6] after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#2B1043] after:transition-transform after:duration-300 motion-safe:hover:after:scale-x-100">
                                     <Bai_600 className='text-[13px]  capitalize' text={link.label}/>
                                 </Link>
                             </li>

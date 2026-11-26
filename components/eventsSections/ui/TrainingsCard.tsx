@@ -11,7 +11,7 @@ interface TrainingsProps {
 }
 const TrainingsCard = ({training} :TrainingsProps) => {
   return (
-    <div style={{borderTop: '1px solid rgba(43, 16, 67, 0.06)', boxShadow: '0px 2px 14px 0px rgba(43, 16, 67, 0.06)'}}  className="relative pt-1.5 w-full rounded-2xl overflow-hidden">
+    <div style={{borderTop: '1px solid rgba(43, 16, 67, 0.06)', boxShadow: '0px 2px 14px 0px rgba(43, 16, 67, 0.06)'}}  className="hover-card relative pt-1.5 w-full rounded-2xl overflow-hidden">
             <div style={{background: `linear-gradient(90deg,  rgb(${training.rgb}) 0%, rgba(${training.rgb}, 0.4) 100%)`}} className="absolute top-0 left-0 opacity-50 rounded-2xl z-10 w-full h-full ">
     
             </div>
@@ -19,7 +19,7 @@ const TrainingsCard = ({training} :TrainingsProps) => {
                
                <div>
                     <div className="flex items-center justify-between pb-4">
-                        <div style={{background: `rgba(${training.rgb}, 0.05)`}} className="w-11 h-11 rounded-[14px] flex items-center justify-center">
+                        <div style={{background: `rgba(${training.rgb}, 0.05)`}} className="hover-icon w-11 h-11 rounded-[14px] flex items-center justify-center">
                             <training.icon color={`rgb(${training.rgb})`} width='20' height='20' />
                          </div>
                         <div className={` w-fit h-fit flex items-center py-1 px-2.5 rounded-full gap-1.5 ${training.status == 'Upcoming'? 'bg-[#F973161F]' : 'bg-[#22C55E1F]'}`}>
@@ -59,10 +59,10 @@ const TrainingsCard = ({training} :TrainingsProps) => {
 
                 </div>
                 <div style={{borderTop: '1px solid #2B104312'}} className="pt-4 flex items-center gap-3">
-                    <div style={{background: `rgb(${training.rgb})`}} className="w-fit h-fit rounded-[10px]">
-                        <LinkTemp1 className="py-2.5 px-4 rounded-[10px] gap-2 text-[13px] text-white w-fit h-fit" href={training.applylink} text={'Apply Now'} linkIndex={0} />
+                    <div style={{background: `rgb(${training.rgb})`}} className="hover-btn w-fit h-fit rounded-[10px]">
+                        <LinkTemp1 lift={false} className="py-2.5 px-4 rounded-[10px] gap-2 text-[13px] text-white w-fit h-fit" href={training.applylink} text={'Apply Now'} linkIndex={0} />
                     </div>
-                    <Link className='flex items-center w-fit gap-2 base-grey-text-100 text-[12px]' href={training.detailLink}> 
+                    <Link className='hover-link flex items-center w-fit gap-2 base-grey-text-100 text-[12px]' href={training.detailLink}> 
                         <Jet_600 text="Topics" />
                         <ArrowBentUpIcon color="#9E9E9E" width="12" height="12" />
                     </Link>

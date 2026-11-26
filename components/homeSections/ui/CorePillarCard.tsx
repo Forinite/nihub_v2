@@ -13,8 +13,8 @@ interface CorePillarCardsProps {
 }
 const CorePillarCard = ({ title, description , img, imgSize, iconContSize, iconContBG , headerClassName, textClassName}: CorePillarCardsProps ) => {
   return (
-    <div className="common-card-shadow common-rounding bg-white p-6">
-        <div className={`flex items-center justify-center rounded-[14px] ${iconContBG ?? 'icon-box-bg' }`} style={{width: (iconContSize.x).toString() + 'px', height: (iconContSize.y).toString() + 'px' }}>
+    <div className="hover-card common-card-shadow common-rounding bg-white p-6">
+        <div className={`hover-icon flex items-center justify-center rounded-[14px] ${iconContBG ?? 'icon-box-bg' }`} style={{width: (iconContSize.x).toString() + 'px', height: (iconContSize.y).toString() + 'px' }}>
              <Image className="" alt={'Icon'} src={img} width={imgSize.x} height={imgSize.y}  /> 
         </div>
         <Bai_700 className={headerClassName} text={title} />

@@ -25,7 +25,7 @@ const EventsCTASection = async () => {
             </div>     
 
             <div className="pt-8 text-[13px] flex md:flex-row flex-col items-center gap-3 justify-center">
-                <Link style={{background: '#2B1043', boxShadow: `0px 4px 14px 0px #2B104359`}} href={'#'} className="py-3.5 px-8 gap-2 rounded-[10px] w-fit h-fit flex items-center ">
+                <Link style={{background: '#2B1043', boxShadow: `0px 4px 14px 0px #2B104359`}} href={'#'} className="hover-btn py-3.5 px-8 gap-2 rounded-[10px] w-fit h-fit flex items-center ">
                     <Bai_700 className="text-white " text="View Full Calendar"/>
                     <CalenderIcon color='white'  width='14' height='14'  />
                 </Link>

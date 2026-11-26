@@ -52,7 +52,7 @@ const Footer = () => {
           <h6  className={navHeaders}>Navigation</h6>
           <ul className={linksLabels}>
               {navs.map((nav) => (
-                <li key={nav.label} className='h-[29px] flex items-end justify-start'> <Link className='h-fit' href={nav.link}>{nav.label}</Link> </li>
+                <li key={nav.label} className='h-[29px] flex items-end justify-start'> <Link className='h-fit inline-block transition-all duration-200 hover:text-[#FFB234] motion-safe:hover:translate-x-1' href={nav.link}>{nav.label}</Link> </li>
               ))}
           </ul>
         </nav>
@@ -62,7 +62,7 @@ const Footer = () => {
             <h6  className={navHeaders}>Connect</h6>
             <ul className={linksLabels}>
                 {socials.map((social) => (
-                  <li key={social.label} className='h-[29px] flex items-end justify-start'> <Link className='h-fit' href={social.link}>{social.label}</Link> </li>
+                  <li key={social.label} className='h-[29px] flex items-end justify-start'> <Link className='h-fit inline-block transition-all duration-200 hover:text-[#FFB234] motion-safe:hover:translate-x-1' href={social.link}>{social.label}</Link> </li>
                 ))}
             </ul>
           </nav>

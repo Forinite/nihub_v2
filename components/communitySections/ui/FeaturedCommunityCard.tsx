@@ -18,7 +18,7 @@ export interface communityProps {
 }
 const FeaturedCommunityCard = ({community, index} :communityProps) => {
   return (
-    <div className="  rounded-2xl overflow-hidden">
+    <div className="hover-card rounded-2xl overflow-hidden">
         <div className={`${index%2 ===0? 'grid md:grid-cols-2  ' : index%2 ===1? 'md:hidden grid md:grid-cols-2  ' : '' }`} >
             <FeaturedCommunityCardSection1 community={community} index={index}/>
             <FeaturedCommunityCardSection2 community={community} index={index}/>
@@ -43,7 +43,7 @@ const FeaturedCommunityCardSection1 = ({community, index}: communityProps) => {
          <div style={gradientBG[index]} className="relative w-full min-h-[260px] bg-dots px-8 py-[25.5px]    flex flex-col justify-between">
             <div className=" absolute block md:hidden top-0 left-0 opacity-10 w-full h-full white-bg-dots" />
             <div className="">
-                <div className="w-12 h-12 mb-3 bg-[#FFFFFF33] rounded-[14px] flex items-center justify-center">
+                <div className="hover-icon w-12 h-12 mb-3 bg-[#FFFFFF33] rounded-[14px] flex items-center justify-center">
                     <community.icon color={'white'} width='22' height='22' />
                 </div>
                 <Jet_700 className="text-[10px] text-[#FFFFFFA6] tracking-[1.5px]" text={community.mainConcept} />
@@ -96,15 +96,15 @@ const FeaturedCommunityCardSection2 = ({community, index}: communityProps) => {
 
 
                 <div className="flex items-center space-x-3">
-                        <Link style={linkShadow[index]} className={` py-2.5 px-5 gap-2 text-white rounded-[10px] bg-[#F97316] flex items-center justify-center space-x-2  capitalize`} href={community.joinLink}>
+                        <Link style={linkShadow[index]} className={`hover-btn py-2.5 px-5 gap-2 text-white rounded-[10px] bg-[#F97316] flex items-center justify-center space-x-2  capitalize`} href={community.joinLink}>
                             <Bai_700 text={'Join Community'} className="text-white text-[13px]" />
-                            <ArrowRight className="w-3.5 h-3.5" />
+                            <ArrowRight className="w-3.5 h-3.5 hover-arrow" />
                         </Link>
 
 
-                        <Link className="flex items-center gap-1.5" href={community.learnMoreLink} > 
+                        <Link className="hover-link flex items-center gap-1.5" href={community.learnMoreLink} > 
                             <Bai_600 text={'Learn more'} className="text-[13px] base-grey-text-200" />
-                            <LinkIcon color="#9E9E9E" width="12" height="12" />
+                            <span className="hover-arrow flex"><LinkIcon color="#9E9E9E" width="12" height="12" /></span>
                         </Link>
                 </div>
 

@@ -48,7 +48,7 @@ const bgStyles = [
 
 const  TeamCard = ({name, role, statement, socials, image, index} : TeamMemberContent & { index: number }) => {
   return (
-    <div className=" rounded-2xl overflow-hidden team-card-shadow border-t border-[#2B10430F]" >
+    <div className="hover-card rounded-2xl overflow-hidden team-card-shadow border-t border-[#2B10430F]" >
         <div className={` relative overflow-hidden w-full h-52 bg-linear-[135deg] from-[13.3%] to-[26.7%] ${bgStyles[index % (bgStyles.length -1)].card} flex items-center justify-center `} >
             <div className={` absolute  -bottom-14 w-[230px] h-[230px] rounded-full border-4 border-white ${bgStyles[index % (bgStyles.length -1)].profile} flex items-center justify-center`}>
                 {/* <Bai_700 text={getComplexInitials(name)} className="text-[32px] text-white w-fit h-fit" /> */}

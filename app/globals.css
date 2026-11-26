@@ -350,3 +350,88 @@ section {
   }
 
 }
+
+
+/* =====================================================================
+   Hover animations
+   - Transitions are always declared so state changes feel smooth.
+   - Movement only happens on devices that can actually hover (no sticky
+     hover on touch) and for people who haven't asked for reduced motion.
+   ===================================================================== */
+
+/* Cards: gentle lift + soft shadow */
+.hover-card {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms ease;
+}
+
+/* Filled buttons / button-style links: tiny lift + brightness */
+.hover-btn {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+}
+
+/* Icon tiles inside cards */
+.hover-icon {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Arrows / small glyphs that nudge sideways */
+.hover-arrow {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Images that zoom slowly inside an overflow-hidden frame */
+.hover-zoom {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Quiet text links (e.g. "Learn more", "Details") */
+.hover-link,
+.hover-link p {
+  transition: color 200ms ease;
+}
+
+/* Items entering the grid after a filter change */
+@keyframes filter-item-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+.filter-item-in {
+  animation: filter-item-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hover-card:hover {
+    transform: translateY(-4px);
+    filter: drop-shadow(0 12px 20px rgba(43, 16, 67, 0.10));
+  }
+  .hover-card:hover .hover-icon {
+    transform: scale(1.08);
+  }
+  .hover-card:hover .hover-zoom {
+    transform: scale(1.05);
+  }
+
+  .hover-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+  .hover-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .hover-btn:hover .hover-arrow,
+  .hover-link:hover .hover-arrow {
+    transform: translateX(3px);
+  }
+}
+
+.hover-link:hover,
+.hover-link:hover p {
+  color: #2B1043;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-item-in {
+    animation: none;
+  }
+}

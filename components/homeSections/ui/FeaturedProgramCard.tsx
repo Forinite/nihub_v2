@@ -16,9 +16,9 @@ interface FeaturedProgramCardProps {
 
 const FeaturedProgramCard = ({image, status, title, description, venue, date, link} : FeaturedProgramCardProps) => {
   return (
-    <div className='common-rounding common-card-shadow overflow-hidden '>
-        <div className='relative w-full h-fit'>
-            <Image className='w-full max-h-[259px]' src={image} alt={title} width={460} height={259} />
+    <div className='hover-card common-rounding common-card-shadow overflow-hidden '>
+        <div className='relative w-full h-fit overflow-hidden'>
+            <Image className='hover-zoom w-full max-h-[259px]' src={image} alt={title} width={460} height={259} />
 
             <Bai_700 className={`absolute top-4 left-4 rounded-full uppercase text-white text-[11px] tracking-[0.28px] leading-[16.5px] py-1 px-3 ${status === 'upcoming' ? 'event-upcoming-bg' : status === 'ongoing' ? 'event-ongoing-bg' : 'event-past-bg'}`}  text={status} />
         </div>

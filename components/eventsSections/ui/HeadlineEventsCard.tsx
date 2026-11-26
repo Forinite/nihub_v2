@@ -10,10 +10,10 @@ interface EventProps {
 }
 const HeadlineEventsCard = ({event} : EventProps ) => {
   return (
-    <div style={{boxShadow: '0px 4px 24px 0px #2B104317'}} className={`rounded-2xl border border-[#2B104312] overflow-hidden`}>
+    <div style={{boxShadow: '0px 4px 24px 0px #2B104317'}} className={`hover-card rounded-2xl border border-[#2B104312] overflow-hidden`}>
         <div style={{background: `linear-gradient(135deg, rgba(${event.rgb}, 0.94) 0%, rgba(${event.rgb}, 0.667) 100%)`}} className="w-full h-[176px] p-6 flex flex-col justify-between ">
             <div className="flex items-start justify-between">
-                <div className="w-10 h-10  bg-[#FFFFFF33] rounded-[14px] flex items-center justify-center">
+                <div className="hover-icon w-10 h-10  bg-[#FFFFFF33] rounded-[14px] flex items-center justify-center">
                     <event.icon color='white'  width='20'  height='20 ' />
                 </div>
 
@@ -62,14 +62,14 @@ const HeadlineEventsCard = ({event} : EventProps ) => {
                 ))}
             </div>
             <div className="pt-5 flex flex-wrap items-center space-x-3">
-                <Link style={{background: `rgb(${event.rgb})`, boxShadow: `0px 4px 14px 0px rgba(${event.rgb}, 0.27);)`}} href={event.registerLink} className="py-2.5 px-5 gap-2 rounded-[10px] w-fit h-fit flex items-center ">
+                <Link style={{background: `rgb(${event.rgb})`, boxShadow: `0px 4px 14px 0px rgba(${event.rgb}, 0.27);)`}} href={event.registerLink} className="hover-btn py-2.5 px-5 gap-2 rounded-[10px] w-fit h-fit flex items-center ">
                     <Image  src={TicketIcon} alt="Ticket Icon" width={13} height={13} />
                     <Bai_700 className="text-white text-[13px]" text="Register Now"/>
                 </Link>
 
-                <Link className="flex items-center base-grey-text-100 gap-1.5" href={event.learnMoreLink}>
+                <Link className="hover-link flex items-center base-grey-text-100 gap-1.5" href={event.learnMoreLink}>
                     <Bai_600 className="text-[13px] p-3 " text="Learn more" />
-                    <Image src={TicketIcon} alt="LinkIcon " width={12} height={12}  />
+                    <Image className="hover-arrow" src={TicketIcon} alt="LinkIcon " width={12} height={12}  />
                 </Link>
             </div>
         </div>

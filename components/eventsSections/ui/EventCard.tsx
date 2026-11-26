@@ -10,7 +10,7 @@ interface EventProps {
 
 const EventCard = ({event} :EventProps) => {
   return (
-    <div  style={{borderTop: '1px solid rgba(43, 16, 67, 0.06)', boxShadow: '0px 2px 14px 0px rgba(43, 16, 67, 0.06)'}} className="relative pt-1.5 w-fit rounded-[14px] overflow-hidden">
+    <div  style={{borderTop: '1px solid rgba(43, 16, 67, 0.06)', boxShadow: '0px 2px 14px 0px rgba(43, 16, 67, 0.06)'}} className="hover-card relative pt-1.5 w-fit rounded-[14px] overflow-hidden">
         
             <div style={{background: `linear-gradient(90deg,  rgb(${event.rgb}) 0%, rgba(${event.rgb}, 0.4) 100%)`}} className="absolute top-0 left-0 opacity-50 rounded-2xl z-10 w-full h-full ">
     
@@ -18,7 +18,7 @@ const EventCard = ({event} :EventProps) => {
             <div  className="relative h-full flex flex-col  justify-between bg-white z-20 p-6 " >
                
                <div className="flex items-start justify-between pb-4">
-                    <div style={{background: `rgba(${event.rgb}, 0.05)`}} className="w-10 h-10  bg-[#FFFFFF33] rounded-[14px] flex items-center justify-center">
+                    <div style={{background: `rgba(${event.rgb}, 0.05)`}} className="hover-icon w-10 h-10  bg-[#FFFFFF33] rounded-[14px] flex items-center justify-center">
                         <event.icon  color={`rgb(${event.rgb})`} width='20' height='20' />
                     </div>
     

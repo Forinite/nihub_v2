@@ -20,7 +20,7 @@ const FeaturedEventCard = ({ event }: { event?: EventContent }) => {
     const dotClassname  =  statusIsUpcoming? 'bg-[#22C55E]' : 'bg-[#111111]'
     const textClassname  =  statusIsUpcoming? 'text-[#16A34A]' : 'text-gray-500'
   return (
-    <div  className='w-85 hero-card-shadow bg-white h-fit p-5 rounded-2xl ' >
+    <div  className='hover-card w-85 hero-card-shadow bg-white h-fit p-5 rounded-2xl ' >
         <div className='flex items-center justify-between '>
 
             <div /> 
@@ -79,7 +79,7 @@ const FeaturedEventCard = ({ event }: { event?: EventContent }) => {
             </div>
         </div>
         <div>
-            <Link href={event.registerLink} className='text-[13px] mt-4 py-2.5 h-fit base-purple-bg gap-2 text-white rounded-[10px] link-shadow flex items-center justify-center'>
+            <Link href={event.registerLink} className='hover-btn text-[13px] mt-4 py-2.5 h-fit base-purple-bg gap-2 text-white rounded-[10px] link-shadow flex items-center justify-center'>
                 
                 <Image className='w-3.25 h-3.25 ' alt='Register Icon' src={TicketIcon} width={13} height={13} />
                 <Bai_700 text='Register Now' className='text-[13px] text-white' />
