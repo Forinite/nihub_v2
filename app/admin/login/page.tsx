@@ -1,58 +1,53 @@
 "use client";
 
 import { useActionState } from "react";
-import { signInAction } from "@/app/admin/actions";
+import { type AdminActionState, signInAction } from "@/app/admin/actions";
+import AuthScreen from "@/components/admin/AuthScreen";
+import { bai600, bai700, pop400 } from "@/components/fontAids/Fonts";
 
-const initialState = { message: "", success: false };
+const initialState: AdminActionState = { message: "", success: false };
 
 export default function AdminLoginPage() {
-  const [state, formAction, pending] = useActionState(
-    signInAction,
-    initialState
-  );
+  const [state, formAction, pending] = useActionState(signInAction, initialState);
 
   return (
-    <section className="mx-auto my-20 w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
-      <p className="text-sm font-semibold uppercase tracking-widest text-purple-800">
-        NIHUB CMS
-      </p>
-      <h1 className="mt-3 text-3xl font-bold text-gray-950">Admin sign in</h1>
-      <p className="mt-2 text-sm text-gray-600">
-        Sign in with an administrator account to manage site content.
-      </p>
-      <form action={formAction} className="mt-8 space-y-5">
-        <label className="block text-sm font-medium text-gray-800">
+    <AuthScreen
+      title="Content manager"
+      text="Sign in with your administrator account to update the NIHUB website."
+    >
+      <form action={formAction} className="space-y-5">
+        <label className={`block text-[13px] ${bai600}`}>
           Email
           <input
             required
             autoComplete="username"
             type="email"
             name="email"
-            className="mt-2 block w-full rounded-lg border border-gray-300 px-3 py-2.5"
+            className={`admin-input mt-2 ${pop400}`}
           />
         </label>
-        <label className="block text-sm font-medium text-gray-800">
+        <label className={`block text-[13px] ${bai600}`}>
           Password
           <input
             required
             autoComplete="current-password"
             type="password"
             name="password"
-            className="mt-2 block w-full rounded-lg border border-gray-300 px-3 py-2.5"
+            className={`admin-input mt-2 ${pop400}`}
           />
         </label>
         {state.message && (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className={`text-[13px] text-[#B91C1C] ${pop400}`}>
             {state.message}
           </p>
         )}
         <button
           disabled={pending}
-          className="w-full rounded-lg bg-purple-900 px-4 py-3 font-semibold text-white disabled:opacity-60"
+          className={`hover-btn h-12 w-full cursor-pointer rounded-[10px] text-[14px] text-white base-purple-bg link-shadow disabled:opacity-60 ${bai700}`}
         >
           {pending ? "Signing in…" : "Sign in"}
         </button>
       </form>
-    </section>
+    </AuthScreen>
   );
 }

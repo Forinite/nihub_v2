@@ -48,6 +48,9 @@ const contentIcons: Record<string, ComponentType<ContentIconProps>> = {
   WifiIcon,
 };
 
+/** Icon names the CMS may offer for communities, events, trainings and services. */
+export const contentIconKeys = Object.keys(contentIcons);
+
 export function getContentIcon(iconKey: string) {
   const icon = contentIcons[iconKey];
 

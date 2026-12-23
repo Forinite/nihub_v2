@@ -18,6 +18,14 @@ const jet_700 = JetBrains_Mono({weight: '700'})
 const jet_600 = JetBrains_Mono({weight: '600'})
 const jet_400 = JetBrains_Mono({weight: '400'})
 
+// Class names for elements that can't be a <p>: headings, buttons and inputs.
+export const bai700 = bai_700.className
+export const bai600 = bai_600.className
+export const pop400 = pop_400.className
+export const pop600 = pop_600.className
+export const jet400 = jet_400.className
+export const jet600 = jet_600.className
+
 
 
 export const Bai_700 = ({className, text} : {className?: string, text: string}) => {

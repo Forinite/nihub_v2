@@ -435,3 +435,80 @@ section {
     animation: none;
   }
 }
+
+
+/* =====================================================================
+   Admin
+   ===================================================================== */
+
+/* Side panels: the edit panel (right) and the mobile menu (left) */
+@keyframes admin-slide-right {
+  from { transform: translateX(48px); opacity: 0; }
+}
+@keyframes admin-slide-left {
+  from { transform: translateX(-48px); opacity: 0; }
+}
+@keyframes admin-fade {
+  from { opacity: 0; }
+}
+.admin-panel::backdrop,
+.admin-menu::backdrop {
+  background: rgba(26, 10, 46, 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .admin-panel[open] {
+    animation: admin-slide-right 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .admin-menu[open] {
+    animation: admin-slide-left 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .admin-panel::backdrop,
+  .admin-menu::backdrop {
+    animation: admin-fade 280ms ease;
+  }
+}
+
+/* The page behind an open panel shouldn't scroll */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.admin-input {
+  display: block;
+  width: 100%;
+  border: 1px solid #2B104326;
+  border-radius: 10px;
+  background: #FBF9FE;
+  color: #2B1043;
+  font-size: 14px;
+  line-height: 22px;
+  padding: 11px 14px;
+  transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+.admin-input::placeholder {
+  color: #8A7BA3;
+}
+.admin-input:hover {
+  border-color: #2B104359;
+}
+.admin-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #6A3FA0;
+  box-shadow: 0 0 0 3px #6A3FA026;
+}
+.admin-input[aria-invalid="true"] {
+  border-color: #DC2626;
+}
+textarea.admin-input {
+  field-sizing: content;
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Dot pattern from the public hero, for panels */
+.admin-dots {
+  background-image: radial-gradient(#2B10431A 1.5px, transparent 0px);
+  background-size: 14px 14px;
+}

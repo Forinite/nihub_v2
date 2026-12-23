@@ -38,6 +38,11 @@ const contentImages: Record<string, StaticImageData> = {
   PurpleSheildIcon,
 };
 
+/** Keys and paths the CMS may offer. Anything else would fail on the public site. */
+export const teamImageOptions = Object.keys(teamImagePaths);
+export const achievementIconKeys = Object.keys(achievementIcons);
+export const contentImageKeys = Object.keys(contentImages);
+
 export function getTeamImage(path: string) {
   const image = teamImagePaths[path];
 

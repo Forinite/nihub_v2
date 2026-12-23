@@ -1,30 +1,23 @@
 import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { cache } from "react";
+import {
+  ADMIN_CONTENT_TABLES,
+  type AdminContentRow,
+  type AdminContentTable,
+  type AdminPageId,
+  getPageSections,
+  rowBelongsTo,
+  ADMIN_SECTIONS,
+  type SectionId,
+} from "@/lib/admin/sections";
 import { createSupabaseAuthServerClient } from "@/lib/supabase/server";
 
-export const ADMIN_CONTENT_TABLES = [
-  "site_stats",
-  "communities",
-  "events",
-  "trainings",
-  "services",
-  "team_members",
-  "achievements",
-  "home_programs",
-  "testimonials",
-  "partners",
-  "content_items",
-] as const;
+export type SectionRows = Partial<Record<SectionId, AdminContentRow[]>>;
 
-export type AdminContentTable = (typeof ADMIN_CONTENT_TABLES)[number];
-export type AdminContentRow = Record<string, unknown>;
-
-export function isAdminContentTable(value: string): value is AdminContentTable {
-  return ADMIN_CONTENT_TABLES.some((table) => table === value);
-}
-
-export async function requireAdmin() {
+/** Cached per request, so the layout and the page share one check. */
+export const requireAdmin = cache(async () => {
   const supabase = await createSupabaseAuthServerClient();
   const {
     data: { user },
@@ -46,17 +39,16 @@ export async function requireAdmin() {
   }
 
   return { supabase, user, isAdmin: Boolean(data) };
-}
+});
 
-export async function getAdminContentRows(
-  supabase: SupabaseClient,
-  table: AdminContentTable
-) {
+/** Rows come back in the order visitors see them. */
+async function getTableRows(supabase: SupabaseClient, table: AdminContentTable) {
   const { data, error } = await supabase
     .from(table)
     .select("*")
-    .order("updated_at", { ascending: false })
-    .limit(100);
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true })
+    .limit(500);
 
   if (error) {
     throw new Error(`Failed to load ${table} in the CMS: ${error.message}`);
@@ -64,3 +56,30 @@ export async function getAdminContentRows(
 
   return (data ?? []) as AdminContentRow[];
 }
+
+async function loadSections(
+  supabase: SupabaseClient,
+  sections: typeof ADMIN_SECTIONS
+): Promise<SectionRows> {
+  const tables = ADMIN_CONTENT_TABLES.filter((table) =>
+    sections.some((section) => section.table === table)
+  );
+  const rows = new Map(
+    await Promise.all(
+      tables.map(async (table) => [table, await getTableRows(supabase, table)] as const)
+    )
+  );
+
+  return Object.fromEntries(
+    sections.map((section) => [
+      section.id,
+      (rows.get(section.table) ?? []).filter((row) => rowBelongsTo(section, row)),
+    ])
+  );
+}
+
+export const getPageRows = (supabase: SupabaseClient, page: AdminPageId) =>
+  loadSections(supabase, getPageSections(page));
+
+export const getAllRows = (supabase: SupabaseClient) =>
+  loadSections(supabase, ADMIN_SECTIONS);

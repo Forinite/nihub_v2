@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -78,12 +76,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased max-w-screen overflow-x-hidden`}
     >
       <body className="min-h-full flex flex-col">
-        {/* Simplified structure to prevent unnecessary div nesting */}
-        <Navbar />
-        <main className="flex-grow">
-          {children}
-        </main>
-        <Footer />
+        {/* The public navbar and footer live in app/(public)/layout.tsx so the
+            admin area can have its own layout. */}
+        {children}
       </body>
     </html>
   );

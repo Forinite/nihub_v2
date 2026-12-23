@@ -40,7 +40,7 @@ export default FeaturedCommunityCard
 
 const FeaturedCommunityCardSection1 = ({community, index}: communityProps) => {
     return (
-         <div style={gradientBG[index]} className="relative w-full min-h-[260px] bg-dots px-8 py-[25.5px]    flex flex-col justify-between">
+         <div style={gradientBG[index % gradientBG.length]} className="relative w-full min-h-[260px] bg-dots px-8 py-[25.5px]    flex flex-col justify-between">
             <div className=" absolute block md:hidden top-0 left-0 opacity-10 w-full h-full white-bg-dots" />
             <div className="">
                 <div className="hover-icon w-12 h-12 mb-3 bg-[#FFFFFF33] rounded-[14px] flex items-center justify-center">
@@ -78,7 +78,7 @@ const FeaturedCommunityCardSection1 = ({community, index}: communityProps) => {
 const FeaturedCommunityCardSection2 = ({community, index}: communityProps) => {
     return (
          <div className="w-full px-8 py-[25.5px] bg-white ">
-            <span style={baseTextColor[index]} >
+            <span style={baseTextColor[index % baseTextColor.length]} >
                 <Pop_700_Italic  className=" text-[13px] italic" text={'"' + community.catchPhrase + '"'}/>
             </span>
 
@@ -88,7 +88,7 @@ const FeaturedCommunityCardSection2 = ({community, index}: communityProps) => {
 
             <div className="pt-5 pb-6 flex flex-wrap items-center gap-1.75 ">
                 {community.keywords.map((keyword, i) => (
-                    <div key={i} style={{...baseBorderColor[index], ...baseTextColor[index]}} className="py-1 px-2.5 w-fit rounded-full bg-[#4285F412] ">
+                    <div key={i} style={{...baseBorderColor[index % baseBorderColor.length], ...baseTextColor[index % baseTextColor.length]}} className="py-1 px-2.5 w-fit rounded-full bg-[#4285F412] ">
                         <Jet_600 className="text-[11px] " text={keyword} /> 
                     </div>
                 ))}
@@ -96,7 +96,7 @@ const FeaturedCommunityCardSection2 = ({community, index}: communityProps) => {
 
 
                 <div className="flex items-center space-x-3">
-                        <Link style={linkShadow[index]} className={`hover-btn py-2.5 px-5 gap-2 text-white rounded-[10px] bg-[#F97316] flex items-center justify-center space-x-2  capitalize`} href={community.joinLink}>
+                        <Link style={linkShadow[index % linkShadow.length]} className={`hover-btn py-2.5 px-5 gap-2 text-white rounded-[10px] bg-[#F97316] flex items-center justify-center space-x-2  capitalize`} href={community.joinLink}>
                             <Bai_700 text={'Join Community'} className="text-white text-[13px]" />
                             <ArrowRight className="w-3.5 h-3.5 hover-arrow" />
                         </Link>

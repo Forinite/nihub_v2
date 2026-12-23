@@ -25,22 +25,40 @@ account remains available for other Supabase Auth uses.
 
 ## Editing and publishing content
 
-In `/admin`, choose a content type and edit its labeled form fields. Set
-`is_published` to publish a record to public pages; turn it off to keep the
-record as a draft. Saving content revalidates the site's cached routes.
-Deleting a record is permanent.
+The CMS follows the public site. The sidebar lists its pages (Home, About us,
+Communities, Services, Events and training), and each page shows its sections in
+order, using the same cards visitors see.
 
-The editor displays up to 100 most recently updated records for each content
-type. Asset paths and icon keys must match assets already supported by the
-frontend. Content saves remain subject to database constraints and RLS.
+- The **pencil** on a card opens the edit panel, with a live preview beside the
+  form.
+- The **eye** hides a published item or publishes a draft. Drafts have a dashed
+  outline and a Draft label.
+- **Add** in a section heading creates an item. New items start as drafts.
+- **Delete** is in the edit panel and is permanent.
 
-For records with ordering controls, lower `sort_order` values appear first.
+`/admin` itself is an overview: the event on the homepage, items that need
+attention (ended countdowns, drafts, placeholder `#` links) and recent edits.
+
+Saving revalidates the site's cached routes. Every save is checked on the server
+first, so an item with a missing field or an unknown icon can't be published.
+Saves remain subject to database constraints and RLS.
+
+### Changing what can be edited
+
+`lib/admin/sections.ts` lists every section and its fields. Add a field there
+and it appears in the edit panel and is accepted by the server. Image choices
+are listed in `lib/admin/values.ts`, icon choices in `lib/content-icons.ts` and
+`lib/content-images.ts`, and the card used for each section in
+`components/admin/RecordPreview.tsx`.
+
+Lower **Position** (`sort_order`) values appear first.
 Events marked `is_featured` are eligible for the homepage and Events page
 featured-event cards; mark only the intended event as featured. A featured
 event's `starts_at` timestamp controls its countdown. `date_label` remains the
 human-readable date shown on the cards.
 
-Partner records have a `partner_type`:
+Partner records have a `partner_type`, which the CMS sets from the section you
+add them in (Home → Partners, or Services → Accreditors):
 
 - `general` is used for homepage partner/sponsor logos. Supply an `image_path`
   for the image asset.

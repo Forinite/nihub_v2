@@ -42,8 +42,8 @@ refresh production data.
 Set these values in the application's `.env.local` file:
 
 ```dotenv
-NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<publishable-key>
+NEXT_PUBLIC_SUPABASE_URL=https://qvmzqytkmxmcteoebpop.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_SWB7GXQrk7yjB0rUXXjR9w___mttzdo
 ```
 
 Use the project URL and publishable/anon key from the Supabase project settings.
